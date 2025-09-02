@@ -1,0 +1,15 @@
+GMV := SUM(fct_order_item[price])
+
+Order Count := DISTINCTCOUNT(fct_order[order_id])
+
+Average Order Value := DIVIDE([GMV], [Order Count])
+
+Late Delivery Rate := 
+    DIVIDE(
+        CALCULATE(COUNTROWS(fct_order), 
+                  fct_order[delivered_customer_ts] > fct_order[estimated_delivery_ts]),
+        [Order Count]
+    )
+
+Average Review Score :=
+    AVERAGE(fct_review[review_score])
